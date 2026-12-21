@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-Br80YGYj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-uTqo2SEE.css">
+  <script type="module" crossorigin src="./assets/index-B_AHBoGj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2F2Vh8v.css">
 </head>
 <body class="menu">
 <canvas id="game"></canvas>
 <div id="labels"></div>
 <header id="score">
-  <span class="team ally">Vous <b id="s0">0</b></span>
+  <span class="team ally"><span id="myName">Vous</span> <b id="s0">0</b></span>
   <span class="sep">–</span>
   <span class="team enemy"><b id="s1">0</b> <span id="foeName">Bot</span></span>
   <small id="goal"></small>
@@ -19,6 +19,7 @@
 <div id="banner"></div>
 <div id="respawn" hidden></div>
 <nav id="abilities"></nav>
+<div id="padhud" hidden></div>
 <button id="cancel" aria-label="Annuler le sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span>Annuler</span></button>
 <div id="joyzone"></div>
 <div id="rotate"><div class="phone"></div><p>Tournez votre téléphone à l’horizontale pour jouer</p></div>
@@ -45,6 +46,7 @@
   </details>
   <p id="loading">Chargement…</p>
   <button id="play" hidden>Contre le bot</button>
+  <button id="local" class="alt" hidden>Local · 2 manettes</button>
   <span id="online" hidden>
     <button id="host" class="alt">Créer un salon</button>
     <span class="join"><input id="code" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code du salon"><button id="join" class="alt">Rejoindre</button></span>
@@ -60,6 +62,14 @@
   <div class="row"><button id="share">Partager le lien</button><button id="lobbycancel" class="alt">Annuler</button></div>
   <p id="lobbystatus" role="status">Création du salon…</p>
   <p class="note">Connexion directe entre les deux appareils (pair à pair), sans serveur relais : si elle échoue sur un réseau mobile, essayez en Wi-Fi ou inversez hôte et invité. Gardez le jeu au premier plan tant que vous hébergez.</p>
+</section>
+<section id="localroom" class="panel" hidden>
+  <h1>Local · 2 manettes</h1>
+  <p class="lede">Chaque joueur appuie sur <kbd>A</kbd> (Croix sur PlayStation) pour rejoindre, choisit son héros avec le stick ou la croix, puis valide avec <kbd>A</kbd>.</p>
+  <div id="slots"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div></div>
+  <p id="padstatus" role="status"></p>
+  <p class="note">En jeu : stick gauche = se déplacer · stick droit = viser (sinon visée auto) · <kbd>RT</kbd> attaque · <kbd>LB</kbd> <kbd>RB</kbd> <kbd>LT</kbd> sorts · <kbd>Y</kbd> ultime · maintenir pour viser, relâcher pour lancer, <kbd>B</kbd> annule.</p>
+  <div class="row"><button id="localback" class="alt">Retour</button></div>
 </section>
 <button id="leave" hidden>Quitter</button>
 
