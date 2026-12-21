@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Arène de la clairière</title>
+  <script type="module" crossorigin src="./assets/index-Br80YGYj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-uTqo2SEE.css">
+</head>
+<body class="menu">
+<canvas id="game"></canvas>
+<div id="labels"></div>
+<header id="score">
+  <span class="team ally">Vous <b id="s0">0</b></span>
+  <span class="sep">–</span>
+  <span class="team enemy"><b id="s1">0</b> <span id="foeName">Bot</span></span>
+  <small id="goal"></small>
+</header>
+<div id="banner"></div>
+<div id="respawn" hidden></div>
+<nav id="abilities"></nav>
+<button id="cancel" aria-label="Annuler le sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span>Annuler</span></button>
+<div id="joyzone"></div>
+<div id="rotate"><div class="phone"></div><p>Tournez votre téléphone à l’horizontale pour jouer</p></div>
+
+<section id="intro" class="panel">
+  <h1>Arène de la clairière</h1>
+  <p class="lede">Duel 1v1 au cœur de la forêt. Choisissez votre héros, puis affrontez le bot (héros au hasard) ou un ami en ligne avec un code de salon. Chaque élimination gagne une manche, puis le combat repart à zéro ; premier à cinq manches. Au bout de 45 s, un cercle de feu se referme vers le centre en 30 s.</p>
+  <div id="picks"></div>
+  <div class="go">
+  <details class="controls">
+    <summary>Commandes</summary>
+    <ul class="help desk">
+      <li><kbd>Z Q S D</kbd> se déplacer (W A S D en QWERTY, ou les flèches)</li>
+      <li><kbd>Clic gauche</kbd> attaque de base vers le curseur : le tir part en ligne droite, il faut viser · maintenir pour enchaîner</li>
+      <li><kbd>A E R</kbd> maintenir pour voir l’indicateur, relâcher pour lancer vers le curseur (Q E R en QWERTY) · les sorts sans visée (électricité, tourbillon, contre) partent dès l’appui · <kbd>Clic droit</kbd> ou <kbd>Échap</kbd> annule</li>
+      <li><kbd>F</kbd> ultime : se vise comme les autres sorts, recharge de 30 s (10 s au début de chaque manche) · <kbd>Maj</kbd> voir la portée de l’attaque</li>
+    </ul>
+    <ul class="help touch">
+      <li><kbd>Joystick</kbd> se déplacer</li>
+      <li><kbd>Gros bouton</kbd> maintenir pour tirer en continu : vise l’ennemi s’il est proche, glisser pour viser à la main</li>
+      <li><kbd>Sorts</kbd> (le violet = ultime) maintenir : la visée se cale sur l’ennemi s’il est à portée ; glisser pour viser ; relâcher pour lancer</li>
+      <li><kbd>Annuler</kbd> relâcher le doigt sur ce bouton (au-dessus des sorts)</li>
+    </ul>
+  </details>
+  <p id="loading">Chargement…</p>
+  <button id="play" hidden>Contre le bot</button>
+  <span id="online" hidden>
+    <button id="host" class="alt">Créer un salon</button>
+    <span class="join"><input id="code" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code du salon"><button id="join" class="alt">Rejoindre</button></span>
+  </span>
+  <p id="netstatus" role="status"></p>
+  </div>
+</section>
+
+<section id="lobby" class="panel" hidden>
+  <h1>Salon en ligne</h1>
+  <p class="lede">Donnez ce code (ou le lien) à votre adversaire. Il choisit son héros puis appuie sur « Rejoindre ».</p>
+  <div id="roomcode">·····</div>
+  <div class="row"><button id="share">Partager le lien</button><button id="lobbycancel" class="alt">Annuler</button></div>
+  <p id="lobbystatus" role="status">Création du salon…</p>
+  <p class="note">Connexion directe entre les deux appareils (pair à pair), sans serveur relais : si elle échoue sur un réseau mobile, essayez en Wi-Fi ou inversez hôte et invité. Gardez le jeu au premier plan tant que vous hébergez.</p>
+</section>
+<button id="leave" hidden>Quitter</button>
+
+<section id="end" class="panel" hidden>
+  <h1 id="endtitle"></h1>
+  <p id="endsub" class="lede"></p>
+  <div class="row"><button id="again">Rejouer</button><button id="change" class="alt">Changer de héros</button></div>
+</section>
+</body>
+</html>
