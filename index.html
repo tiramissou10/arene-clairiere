@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-D6kQ2InX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-2fG2Oyvf.css">
+  <script type="module" crossorigin src="./assets/index-BD1XKgjn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-e0_hir2L.css">
 </head>
 <body class="menu">
 <canvas id="game"></canvas>
@@ -31,18 +31,7 @@
   <div class="go">
   <details class="controls">
     <summary>Commandes</summary>
-    <ul class="help desk">
-      <li><kbd>Z Q S D</kbd> se déplacer (W A S D en QWERTY, ou les flèches)</li>
-      <li><kbd>Clic gauche</kbd> attaque de base vers le curseur : le tir part en ligne droite, il faut viser · maintenir pour enchaîner</li>
-      <li><kbd>A E R</kbd> maintenir pour voir l’indicateur, relâcher pour lancer vers le curseur (Q E R en QWERTY) · les sorts sans visée (électricité, tourbillon, contre) partent dès l’appui · <kbd>Clic droit</kbd> ou <kbd>Échap</kbd> annule</li>
-      <li><kbd>F</kbd> ultime : se vise comme les autres sorts, recharge de 30 s (10 s au début de chaque manche) · <kbd>Maj</kbd> voir la portée de l’attaque</li>
-    </ul>
-    <ul class="help touch">
-      <li><kbd>Joystick</kbd> se déplacer</li>
-      <li><kbd>Gros bouton</kbd> maintenir pour tirer en continu : vise l’ennemi s’il est proche, glisser pour viser à la main</li>
-      <li><kbd>Sorts</kbd> (le violet = ultime) maintenir : la visée se cale sur l’ennemi s’il est à portée ; glisser pour viser ; relâcher pour lancer</li>
-      <li><kbd>Annuler</kbd> relâcher le doigt sur ce bouton (au-dessus des sorts)</li>
-    </ul>
+    <div class="ctlbox"></div>
   </details>
   <p id="loading">Chargement…</p>
   <button id="play" hidden>Contre le bot</button>
@@ -71,7 +60,37 @@
   <p class="note">En jeu : stick gauche = se déplacer · stick droit = viser (sinon visée auto) · <kbd>RT</kbd> attaque · <kbd>LB</kbd> <kbd>RB</kbd> <kbd>LT</kbd> compétences · <kbd>LB</kbd>+<kbd>RB</kbd> ultime · maintenir pour viser, relâcher pour lancer, <kbd>B</kbd> annule.</p>
   <div class="row"><button id="localback" class="alt">Retour</button></div>
 </section>
-<button id="leave" hidden>Quitter</button>
+<button id="pausebtn" hidden aria-label="Pause" title="Pause (Espace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+<section id="pause" class="panel" hidden>
+  <div data-page="main">
+    <h1>Pause</h1>
+    <p id="pausewho" class="lede" hidden></p>
+    <div class="col">
+      <button data-act="resume">Reprendre</button>
+      <button data-act="settings" class="alt">Paramètres</button>
+      <button data-act="restart" class="alt">Rejouer</button>
+      <button data-act="quit" class="alt">Quitter</button>
+    </div>
+  </div>
+  <div data-page="settings" hidden>
+    <h1>Paramètres</h1>
+    <div class="tabs" role="tablist"><button data-tab="son">Son</button><button data-tab="commandes">Commandes</button><button data-tab="video">Vidéo</button></div>
+    <div data-pane="son">
+      <div class="opt" data-opt="sound"><span>Son</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="volume"><span>Volume</span><button class="dec" aria-label="Moins fort">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Plus fort">›</button></div>
+    </div>
+    <div data-pane="commandes"><div class="ctlbox"></div></div>
+    <div data-pane="video">
+      <div class="opt" data-opt="quality"><span>Graphismes</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="shake"><span>Tremblement de l’écran</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="phone"><span>Mode téléphone</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="fullscreen" id="optfull"><span>Plein écran</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <p class="note">Graphismes : Haute = halo lumineux et ombres, Moyenne = ombres, Basse = ni ombres ni halo (pour les appareils lents).</p>
+      <p id="phonenote" class="note" hidden>Le mode téléphone (commandes tactiles, caméra) s’appliquera au prochain chargement de la page.</p>
+    </div>
+    <div class="row"><button data-act="back" class="alt">Retour</button></div>
+  </div>
+</section>
 <button id="sound" aria-label="Couper le son" title="Son (activé)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 
 <section id="end" class="panel" hidden>
