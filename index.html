@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-BD1XKgjn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-e0_hir2L.css">
+  <script type="module" crossorigin src="./assets/index-lB_m8HEx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dyg4y0_4.css">
 </head>
 <body class="menu">
 <canvas id="game"></canvas>
 <div id="labels"></div>
+<div id="fps" aria-hidden="true"></div>
 <header id="score">
   <span class="team ally"><span id="myName">Vous</span> <b id="s0">0</b></span>
   <span class="sep">–</span>
@@ -40,6 +41,7 @@
     <button id="host" class="alt">Créer un salon</button>
     <span class="join"><input id="code" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code du salon"><button id="join" class="alt">Rejoindre</button></span>
   </span>
+  <p id="gpuwarn" class="bad" hidden>Votre navigateur n’utilise pas la carte graphique : le jeu sera lent. Activez l’accélération graphique (ou matérielle) dans ses paramètres, rubrique Système, puis relancez-le.</p>
   <p id="netstatus" role="status"></p>
   </div>
 </section>
@@ -82,10 +84,13 @@
     <div data-pane="commandes"><div class="ctlbox"></div></div>
     <div data-pane="video">
       <div class="opt" data-opt="quality"><span>Graphismes</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="cap"><span>Images par seconde</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <div class="opt" data-opt="fps"><span>Compteur d’images</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
       <div class="opt" data-opt="shake"><span>Tremblement de l’écran</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
       <div class="opt" data-opt="phone"><span>Mode téléphone</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
       <div class="opt" data-opt="fullscreen" id="optfull"><span>Plein écran</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
-      <p class="note">Graphismes : Haute = halo lumineux et ombres, Moyenne = ombres, Basse = ni ombres ni halo (pour les appareils lents).</p>
+      <p class="note">Graphismes : Haute = halo lumineux et ombres, Moyenne = ombres, Basse = ni ombres ni halo. Auto s’allège tout seul si le jeu n’est pas fluide. Économe : 60 à 100 images par seconde selon l’écran, l’appareil chauffe moins.</p>
+      <p id="gpuname" class="note"></p>
       <p id="phonenote" class="note" hidden>Le mode téléphone (commandes tactiles, caméra) s’appliquera au prochain chargement de la page.</p>
     </div>
     <div class="row"><button data-act="back" class="alt">Retour</button></div>
