@@ -4,63 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-CtX6mufX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dmo36XaB.css">
+  <script type="module" crossorigin src="./assets/index-CrWjTNvk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CseyqZYv.css">
 </head>
 <body class="menu">
 <canvas id="game"></canvas>
 <div id="labels"></div>
 <div id="fps" aria-hidden="true"></div>
 <header id="score">
-  <span class="team ally"><span id="myName">Vous</span> <b id="s0">0</b></span>
-  <span class="sep">–</span>
-  <span class="team enemy"><b id="s1">0</b> <span id="foeName">Bot</span></span>
+  <div id="teams"></div>
   <small id="goal"></small>
 </header>
 <div id="banner"></div>
 <div id="respawn" hidden></div>
+<aside id="recap" hidden></aside>
 <nav id="abilities"></nav>
 <div id="padhud" hidden></div>
 <button id="cancel" aria-label="Annuler le sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span>Annuler</span></button>
 <div id="joyzone"></div>
 <div id="rotate"><div class="phone"></div><p>Tournez votre téléphone à l’horizontale pour jouer</p></div>
 
-<section id="intro" class="panel">
+<section id="intro">
   <h1>Arène de la clairière</h1>
-  <p class="lede">Duel 1v1 au cœur de la forêt. Choisissez votre héros, puis affrontez le bot (héros au hasard) ou un ami en ligne avec un code de salon. Chaque élimination gagne une manche, puis le combat repart à zéro ; premier à cinq manches. Au bout de 45 s, un cercle de feu se referme vers le centre en 30 s.</p>
-  <div id="picks"></div>
-  <div class="go">
-  <details class="controls">
-    <summary>Commandes</summary>
-    <div class="ctlbox"></div>
-  </details>
+  <p class="lede">Le premier camp à cinq manches gagne. Après 45 s, le feu se referme.</p>
   <p id="loading">Chargement…</p>
-  <button id="play" hidden>Contre le bot</button>
-  <button id="local" class="alt" hidden>Local · 2 manettes</button>
-  <span id="online" hidden>
-    <button id="host" class="alt">Créer un salon</button>
-    <span class="join"><input id="code" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code du salon"><button id="join" class="alt">Rejoindre</button></span>
-  </span>
-  <p id="gpuwarn" class="bad" hidden>Votre navigateur n’utilise pas la carte graphique : le jeu sera lent. Activez l’accélération graphique (ou matérielle) dans ses paramètres, rubrique Système, puis relancez-le.</p>
+  <nav id="home" hidden>
+    <label id="nick">Pseudo <input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Joueur"></label>
+    <button id="play">Jouer contre les bots</button>
+    <span id="online" hidden>
+      <button id="host">Créer un salon en ligne</button>
+      <span class="join"><input id="code" placeholder="CODE" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code du salon"><button id="join">Rejoindre</button></span>
+    </span>
+    <button id="local">Même écran, à la manette</button>
+    <button id="train">Entraînement</button>
+    <button id="help" aria-expanded="false" aria-controls="helpbox">Commandes</button>
+  </nav>
   <p id="netstatus" role="status"></p>
-  </div>
+  <p id="gpuwarn" class="bad" hidden>Votre navigateur n’utilise pas la carte graphique : le jeu sera lent. Activez l’accélération graphique (ou matérielle) dans ses paramètres, rubrique Système, puis relancez-le.</p>
+  <div id="helpbox" class="ctlbox" hidden></div>
 </section>
 
-<section id="lobby" class="panel" hidden>
-  <h1>Salon en ligne</h1>
-  <p class="lede">Donnez ce code (ou le lien) à votre adversaire. Il choisit son héros puis appuie sur « Rejoindre ».</p>
-  <div id="roomcode">·····</div>
-  <div class="row"><button id="share">Partager le lien</button><button id="lobbycancel" class="alt">Annuler</button></div>
-  <p id="lobbystatus" role="status">Création du salon…</p>
-  <p class="note">Connexion directe entre les deux appareils (pair à pair), sans serveur relais : si elle échoue sur un réseau mobile, essayez en Wi-Fi ou inversez hôte et invité. Gardez le jeu au premier plan tant que vous hébergez.</p>
-</section>
-<section id="localroom" class="panel" hidden>
-  <h1>Local · 2 manettes</h1>
-  <p class="lede">Chaque joueur appuie sur <kbd>A</kbd> (Croix sur PlayStation) pour rejoindre, choisit son héros avec le stick ou la croix, puis valide avec <kbd>A</kbd>.</p>
-  <div id="slots"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div></div>
-  <p id="padstatus" role="status"></p>
-  <p class="note">En jeu : stick gauche = se déplacer · stick droit = viser (sinon visée auto) · <kbd>RT</kbd> attaque · <kbd>LB</kbd> <kbd>RB</kbd> <kbd>LT</kbd> compétences · <kbd>LB</kbd>+<kbd>RB</kbd> ultime · maintenir pour viser, relâcher pour lancer, <kbd>B</kbd> annule.</p>
-  <div class="row"><button id="localback" class="alt">Retour</button></div>
+<section id="room" hidden>
+  <header>
+    <button id="roomback" class="alt" aria-label="Retour">‹ Retour</button>
+    <div id="invite" hidden>Code <b id="roomcode">·····</b><button id="share" class="alt">Partager le lien</button></div>
+    <p id="roomstatus" role="status"></p>
+    <button id="launch">Lancer</button>
+  </header>
+  <div id="zones"><div id="format" aria-live="polite" aria-label="Format de la partie"></div></div>
+  <p id="roompads" hidden></p>
+  <footer id="picker">
+    <div class="line"><span id="who"></span><div id="picks" role="group" aria-label="Choix du héros"></div>
+      <span id="botopts" hidden><span id="botlevel" role="group" aria-label="Niveau du bot"></span><button id="botremove" class="alt">Retirer</button></span></div>
+    <div id="kit" aria-live="polite" aria-label="Compétences du héros choisi"></div>
+  </footer>
 </section>
 <button id="pausebtn" hidden aria-label="Pause" title="Pause (Espace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
 <section id="pause" class="panel" hidden>
@@ -69,7 +66,9 @@
     <p id="pausewho" class="lede" hidden></p>
     <div class="col">
       <button data-act="resume">Reprendre</button>
+      <div class="opt" data-opt="bot"><span>Bots</span><button class="dec" aria-label="Plus facile">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Plus difficile">›</button></div>
       <button data-act="settings" class="alt">Paramètres</button>
+      <button data-act="teams" class="alt">Changer les équipes</button>
       <button data-act="restart" class="alt">Rejouer</button>
       <button data-act="quit" class="alt">Quitter</button>
     </div>
@@ -81,7 +80,10 @@
       <div class="opt" data-opt="sound"><span>Son</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
       <div class="opt" data-opt="volume"><span>Volume</span><button class="dec" aria-label="Moins fort">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Plus fort">›</button></div>
     </div>
-    <div data-pane="commandes"><div class="ctlbox"></div></div>
+    <div data-pane="commandes">
+      <div class="opt" data-opt="focus"><span>Cible prioritaire</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
+      <p class="note">Si plusieurs ennemis sont devant vous : qui la visée automatique (tactile, manette) et le Fracas de l’Ogre choisissent. À la souris, c’est vous qui visez.</p>
+      <div class="ctlbox"></div></div>
     <div data-pane="video">
       <div class="opt" data-opt="quality"><span>Graphismes</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
       <div class="opt" data-opt="cap"><span>Images par seconde</span><button class="dec" aria-label="Précédent">‹</button><button class="val"><output></output></button><button class="inc" aria-label="Suivant">›</button></div>
@@ -101,7 +103,7 @@
 <section id="end" class="panel" hidden>
   <h1 id="endtitle"></h1>
   <p id="endsub" class="lede"></p>
-  <div class="row"><button id="again">Rejouer</button><button id="change" class="alt">Changer de héros</button></div>
+  <div class="row"><button id="again">Rejouer</button><button id="change" class="alt">Équipes et héros</button></div>
 </section>
 </body>
 </html>
