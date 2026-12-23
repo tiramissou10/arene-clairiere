@@ -10,7 +10,7 @@ Ce dépôt ne contient que le jeu compilé.
 ## Jeu en ligne et vie privée
 
 - Connexion **pair à pair** (WebRTC) : la partie passe directement d'un appareil à l'autre, chiffrée.
-  Comme pour un appel vidéo direct, l'hôte et chaque invité peuvent connaître l'adresse IP l'un de l'autre : ne partagez le code qu'avec des personnes de confiance.
+  Comme pour un appel vidéo direct, les joueurs d'un même salon peuvent connaître l'adresse IP les uns des autres (les invités se relient aussi entre eux) : ne partagez le code qu'avec des personnes de confiance.
 - Pour se trouver, les appareils passent par le serveur public de mise en relation de PeerJS (0.peerjs.com) et par un serveur STUN de Google
   (qui sert seulement à connaître sa propre adresse publique). Ils ne voient pas la partie.
 - Le code reste valable tant que l'hôte garde son salon ouvert (4 joueurs au plus) ; personne ne peut entrer pendant une partie.
