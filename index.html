@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-DVW3tb6L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CalXnwoh.css">
+  <script type="module" crossorigin src="./assets/index-BTprS7V-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BotM3yHh.css">
 </head>
 <body class="menu">
 <canvas id="game"></canvas>
@@ -17,6 +17,7 @@
 </header>
 <div id="ko" role="status"></div>
 <div id="banner"></div>
+<div id="count" role="status" hidden></div>
 <div id="respawn" hidden></div>
 <aside id="recap" hidden></aside>
 <nav id="abilities"></nav>
@@ -27,10 +28,11 @@
 
 <section id="intro">
   <h1>Arène de la clairière</h1>
-  <p class="lede">Le premier camp à cinq manches gagne. Après 45 s, le feu se referme.</p>
+  <p class="lede">Trois manches gagnées et c’est la victoire. Après 45 s, le feu se referme.</p>
   <p id="loading">Chargement…</p>
   <nav id="home" hidden>
     <label id="nick">Pseudo <input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Joueur"></label>
+    <div id="invited" hidden><p>On vous attend dans le salon <b id="invcode"></b></p><button id="invjoin">Rejoindre la partie</button></div>
     <button id="play">Jouer contre les bots</button>
     <span id="online" hidden>
       <button id="host">Créer un salon en ligne</button>
@@ -41,6 +43,7 @@
     <button id="help" aria-expanded="false" aria-controls="helpbox">Commandes</button>
   </nav>
   <p id="netstatus" role="status"></p>
+  <button id="giveup" hidden>Annuler</button>
   <p id="gpuwarn" class="bad" hidden>Votre navigateur n’utilise pas la carte graphique : le jeu sera lent. Activez l’accélération graphique (ou matérielle) dans ses paramètres, rubrique Système, puis relancez-le.</p>
   <div id="helpbox" class="ctlbox" hidden></div>
 </section>

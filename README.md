@@ -13,7 +13,7 @@ Ce dépôt ne contient que le jeu compilé.
   Comme pour un appel vidéo direct, les joueurs d'un même salon peuvent connaître l'adresse IP les uns des autres (les invités se relient aussi entre eux) : ne partagez le code qu'avec des personnes de confiance.
 - Pour se trouver, les appareils passent par le serveur public de mise en relation de PeerJS (0.peerjs.com) et par un serveur STUN de Google
   (qui sert seulement à connaître sa propre adresse publique). Ils ne voient pas la partie.
-- Le code reste valable tant que l'hôte garde son salon ouvert (4 joueurs au plus) ; personne ne peut entrer pendant une partie.
+- Le code reste valable tant que l'hôte garde son salon ouvert (4 joueurs au plus) ; pendant une partie, un nouveau venu attend et entre à la fin.
 - Le pseudo choisi est montré aux joueurs du salon : inutile d'y mettre son vrai nom.
 - Pas de compte, pas de cookie, pas de mesure d'audience. Le pseudo et les réglages sont gardés seulement dans votre navigateur.
 - Pas de serveur relais : sur certains réseaux mobiles, la connexion directe peut échouer (essayer en Wi-Fi).
