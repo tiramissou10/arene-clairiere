@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-BhLvMXBe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-yGk-OHZ0.css">
+  <script type="module" crossorigin src="./assets/index-BbTKha-r.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BXH-dRhN.css">
 </head>
 <body class="menu" data-screen="home">
 <canvas id="game"></canvas>
@@ -56,11 +56,18 @@
     <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Choisir un mode</h2></header>
     <div class="modecards">
         <button id="play" class="mode" data-mode="solo"><img src="./assets/mode-solo-BjBHswn0.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Solo</b><small>Affrontez les bots</small></span></button>
-        <button id="netmode" class="mode" data-mode="online"><img src="./assets/mode-en-ligne-BkuulghL.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>En ligne</b><small>Entre amis, 2 à 4 joueurs</small></span></button>
-        <button id="local" class="mode" data-mode="local"><img src="./assets/mode-meme-ecran-Dqh3g1FH.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Même écran</b><small>2 à 4 joueurs à la manette</small></span></button>
+        <button id="multimode" class="mode" data-mode="multi"><img src="./assets/mode-meme-ecran-Dqh3g1FH.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Multijoueur</b><small>En ligne ou sur le même écran</small></span></button>
         <button id="train" class="mode" data-mode="train"><img src="./assets/mode-entrainement-Ge1KB1St.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Entraînement</b><small>Testez les sorts sans risque</small></span></button>
     </div>
     <p class="rules">Trois manches gagnées et c’est la victoire. Après 45 s, le feu se referme.</p>
+  </div>
+
+  <div id="multi" class="screen" hidden>
+    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Multijoueur</h2></header>
+    <div class="modecards two">
+        <button id="netmode" class="mode" data-mode="online"><img src="./assets/mode-en-ligne-BkuulghL.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>En ligne</b><small>Chacun sur son appareil</small></span></button>
+        <button id="local" class="mode" data-mode="local"><img src="./assets/mode-meme-ecran-Dqh3g1FH.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Local</b><small>Tous sur la même télé ou le même ordinateur</small></span></button>
+    </div>
   </div>
 
   <div id="online" class="screen" hidden>
