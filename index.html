@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-C6kU4Uig.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BXQJbC-O.css">
+  <script type="module" crossorigin src="./assets/index-BcxUAiN1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-g1HGVG5L.css">
 </head>
 <body class="menu" data-screen="home">
 <canvas id="game"></canvas>
@@ -32,7 +32,7 @@
   <p id="gpuwarn" hidden>Votre navigateur n’utilise pas la carte graphique : le jeu sera lent. <span>Activez l’accélération matérielle dans ses paramètres, rubrique Système, puis relancez-le.</span></p>
   <div id="home" hidden>
     <div id="topbar">
-      <label id="nick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Joueur" aria-label="Votre pseudo"></label>
+      <button id="prof" title="Changer de profil"><span class="nom"></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button id="tostats" class="icon" aria-label="Stats des héros" title="Stats des héros" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
       <i class="gap"></i>
       <button id="options" class="icon" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.8"/><circle cx="9" cy="16" r="2.8"/></g></svg></button>
@@ -42,6 +42,11 @@
       <div id="heads" role="group" aria-label="Votre héros"></div>
     </div>
     <div id="playbox">
+      <div id="party" hidden>
+        <div id="homeqr" role="dialog" aria-label="Téléphones comme manettes" hidden><p>Votre téléphone devient une manette</p><b id="homecode" aria-live="polite"></b><div id="homeqrcode" role="img" aria-label="QR code : ouvre la manette sur un téléphone"></div><small id="homeqrmsg" role="status"></small></div>
+        <div id="partyrows"></div>
+        <div class="pied"><p id="partyhint"></p><button id="partykb" hidden>+ Clavier</button><button id="partyqr" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>Téléphone</button></div>
+      </div>
       <p id="netstatus" role="status"></p>
       <button id="go" class="big">JOUER</button>
       <div id="invited" hidden>
@@ -89,6 +94,17 @@
         <p id="joinerr" class="err" role="alert"></p>
       </div>
     </div>
+  </div>
+
+  <div id="profiles" class="screen" hidden>
+    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Qui joue ?</h2><button id="noprof" class="second">Jouer sans profil</button></header>
+    <div id="proflist"></div>
+    <p class="rules">Votre niveau monte à chaque partie finie. Les profils restent dans ce navigateur.</p>
+  </div>
+
+  <div id="namebox" role="dialog" aria-modal="true" aria-labelledby="nametitle" hidden>
+    <div class="box"><h3 id="nametitle"></h3><input id="namein" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Nom" placeholder="Votre nom"><div id="nameletters" class="lettres" hidden></div>
+      <div class="fin"><button id="namedel" class="second rouge" hidden>Supprimer</button><button id="nameno" class="second">Annuler</button><button id="nameok" class="second oui">OK</button></div></div>
   </div>
 
   <div id="connect" role="dialog" aria-modal="true" aria-labelledby="connecting" hidden>
@@ -150,6 +166,7 @@
 <section id="end" class="panel" hidden>
   <h1 id="endtitle"></h1>
   <p id="endsub" class="lede"></p>
+  <div id="endxp"></div>
   <div class="row"><button id="again">Rejouer</button><button id="change" class="alt">Équipes et héros</button></div>
 </section>
 </body>
