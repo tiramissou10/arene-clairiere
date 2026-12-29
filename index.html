@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-Bh_ZtCxR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DeQatjRL.css">
+  <script type="module" crossorigin src="./assets/index-PceWn07G.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXFETV32.css">
 </head>
 <body class="menu" data-screen="home">
 <canvas id="game"></canvas>
@@ -13,6 +13,7 @@
 <div id="fps" aria-hidden="true"></div>
 <header id="score">
   <div id="teams"></div>
+  <div id="dial" hidden><b></b></div>
   <small id="goal"></small>
 </header>
 <div id="ko" role="status"></div>
@@ -47,7 +48,12 @@
         <div id="partyrows"></div>
         <div class="pied"><p id="partyhint"></p><button id="partykb" hidden>+ Clavier</button><button id="partyqr" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>Téléphone</button></div>
       </div>
+      <div id="salon" hidden>
+        <p class="ligne"><span>Code</span><b id="saloncode" aria-live="polite"></b><button id="salonshare" class="second">Partager</button><button id="salonquit" class="second" aria-label="Fermer le salon" title="Fermer le salon">×</button></p>
+        <p id="salonwho" role="status"></p>
+      </div>
       <p id="netstatus" role="status"></p>
+      <button id="netmode" class="second"></button>
       <button id="go" class="big">JOUER</button>
       <div id="invited" hidden>
         <p>Salon de vos amis <b id="invcode"></b></p>
@@ -59,25 +65,13 @@
   </div>
 
   <div id="modes" class="screen" hidden>
-    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Choisir un mode</h2></header>
-    <div class="modecards">
-        <button id="play" class="mode" data-mode="solo"><img src="./assets/mode-solo-BjBHswn0.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Solo</b><small>Affrontez les bots</small></span></button>
-        <button id="multimode" class="mode" data-mode="multi"><img src="./assets/mode-meme-ecran-Dqh3g1FH.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Multijoueur</b><small>En ligne ou sur le même écran</small></span></button>
-        <button id="train" class="mode" data-mode="train"><img src="./assets/mode-entrainement-Ge1KB1St.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Entraînement</b><small>Testez les sorts sans risque</small></span></button>
-    </div>
-    <p class="rules">Trois manches gagnées et c’est la victoire. Après 45 s, le feu se referme.</p>
-  </div>
-
-  <div id="multi" class="screen" hidden>
-    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Multijoueur</h2></header>
-    <div class="modecards two">
-        <button id="netmode" class="mode" data-mode="online"><img src="./assets/mode-en-ligne-BkuulghL.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>En ligne</b><small>Chacun sur son appareil</small></span></button>
-        <button id="local" class="mode" data-mode="local"><img src="./assets/mode-meme-ecran-Dqh3g1FH.jpg" alt="" width="640" height="440" draggable="false"><span class="last" hidden>Dernier joué</span><span class="txt"><b>Local</b><small>Tous sur la même télé ou le même ordinateur</small></span></button>
-    </div>
+    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Choisir un mode</h2><p id="crew"></p></header>
+    <div class="modecards"></div>
   </div>
 
   <div id="online" class="screen" hidden>
-    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Jouer en ligne</h2></header>
+    <header><button class="back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Jouer à plusieurs</h2><button id="local" class="second" hidden>Ce téléphone sert de manette</button></header>
+    <p id="netwhy" class="rules" hidden></p>
     <div class="duo">
       <div class="box">
         <h3>Créer un salon</h3>
@@ -122,7 +116,7 @@
     <p id="roompads" hidden></p>
     <div id="camps"></div>
     <div id="padpanel" hidden>
-      <div class="dire"><p class="ou">Sur votre téléphone&nbsp;: Jouer &gt; Multijoueur &gt; Local, puis tapez</p><p class="mini">Code pour les téléphones</p><b id="padcode" aria-live="polite"></b></div>
+      <div class="dire"><p class="ou">Sur votre téléphone&nbsp;: Jouer à plusieurs &gt; Ce téléphone sert de manette, puis tapez</p><p class="mini">Code pour les téléphones</p><b id="padcode" aria-live="polite"></b></div>
       <div class="scan"><p>Ou scannez ici</p><div id="padqr" role="img" aria-label="QR code : ouvre la manette sur un téléphone"></div></div>
       <p class="adresse"></p>
       <p class="sans" role="status"></p>
