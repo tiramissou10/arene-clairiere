@@ -2,6 +2,7 @@
 
 Petit jeu d'arène en 3D, jouable dans le navigateur (ordinateur ou téléphone à l'horizontale), de 2 à 4 joueurs en équipes libres :
 contre des bots, en ligne entre amis avec un code de salon, ou à plusieurs sur le même écran, avec des manettes ou des téléphones qui servent de manette.
+Trois modes : les manches, la zone à garder, et les zombies (seul, tenir le plus de manches possible).
 
 **Jouer** : ouvrir la page GitHub Pages de ce dépôt.
 

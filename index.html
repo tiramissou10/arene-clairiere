@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Arène de la clairière</title>
-  <script type="module" crossorigin src="./assets/index-CjtlcOyV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DXFETV32.css">
+  <script type="module" crossorigin src="./assets/index-BJWatKIF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cs0ADpou.css">
 </head>
 <body class="menu" data-screen="home">
 <canvas id="game"></canvas>
@@ -136,6 +136,11 @@
 <button id="pausebtn" hidden aria-label="Pause" title="Pause (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
 <!-- entraînement : réglages en pleine partie (sur téléphone : un bouton, qui les ouvre avec la pause) -->
 <aside id="trainbox" aria-label="Réglages de l’entraînement"></aside>
+<div id="shoptip" hidden></div><div id="upshop" hidden></div><!-- marchand du mode zombies : conseil, puis tableau des améliorations pendant la pause -->
+<div id="skip" hidden></div>
+<div id="bag" hidden></div><div id="relictip" hidden></div><!-- artefacts : le sac, et l'étiquette de l'objet à vendre dont on approche -->
+<div id="boosts" hidden></div><div id="chestway" hidden><i></i><s></s></div><!-- coffres du mode zombies : effets en cours, et de quel côté est le coffre s'il est hors de l'image -->
+<button id="nextwave" hidden>Manche suivante <kbd>Entrée</kbd></button>
 <button id="trainopts">Réglages</button>
 <section id="pause" class="panel" hidden>
     <h1>Pause</h1>
