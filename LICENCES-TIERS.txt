@@ -860,6 +860,9 @@ Auteur : Kay Lousberg (kaylousberg.com). Aucune obligation ; mention faite par c
 ==== Décor : KayKit Forest Nature Pack 1.0 — CC0 1.0 (domaine public)
 Auteur : Kay Lousberg (kaylousberg.com). Aucune obligation ; mention faite par courtoisie.
 
+==== Modèles des autres cartes (rivière, lac gelé, château) — CC0 1.0 (domaine public)
+Auteurs : Kay Lousberg (KayKit), Kenney (kenney.nl), Quaternius (quaternius.com) et Auryn Sky (opengameart.org). Aucune obligation ; mention faite par courtoisie.
+
 ==== Particules et bruitages : Kenney (kenney.nl) — CC0 1.0 (domaine public)
 Packs : Particle Pack, Impact Sounds, RPG Audio, Sci-fi Sounds, Music Jingles.
 Aucune obligation ; mention faite par courtoisie.

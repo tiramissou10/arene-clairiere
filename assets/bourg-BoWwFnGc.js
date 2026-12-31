@@ -1,0 +1,1 @@
+var e=new URL(`bourg-DPNXH95r.bin`,import.meta.url).href;export{e as default};

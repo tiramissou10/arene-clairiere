@@ -1,0 +1,1 @@
+var e=new URL(`donjon-B33GRE10.bin`,import.meta.url).href;export{e as default};

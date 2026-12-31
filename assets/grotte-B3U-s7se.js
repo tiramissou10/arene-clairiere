@@ -1,0 +1,1 @@
+var e=new URL(`grotte-DrGWzfM0.bin`,import.meta.url).href;export{e as default};

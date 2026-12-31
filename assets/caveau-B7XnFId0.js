@@ -1,0 +1,1 @@
+var e=new URL(`caveau-BYJ6U820.bin`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`nature-D8e0sSKC.bin`,import.meta.url).href;export{e as default};

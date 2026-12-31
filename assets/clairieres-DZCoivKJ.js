@@ -1,0 +1,1 @@
+var e=new URL(`clairieres-Cozc3DnJ.bin`,import.meta.url).href;export{e as default};

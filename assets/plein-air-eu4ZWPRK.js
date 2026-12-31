@@ -1,0 +1,1 @@
+var e=new URL(`plein-air-GoobqWv2.bin`,import.meta.url).href;export{e as default};

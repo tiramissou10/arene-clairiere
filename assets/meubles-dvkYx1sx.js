@@ -1,0 +1,1 @@
+var e=new URL(`meubles-Ci-jpKTc.bin`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`foret-DWptazol.bin`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`pirates-B0haf6yw.bin`,import.meta.url).href;export{e as default};

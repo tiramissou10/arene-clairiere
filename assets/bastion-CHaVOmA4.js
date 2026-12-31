@@ -1,0 +1,1 @@
+var e=new URL(`bastion-C_r5L6bv.bin`,import.meta.url).href;export{e as default};

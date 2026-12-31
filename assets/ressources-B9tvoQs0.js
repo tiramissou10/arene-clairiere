@@ -1,0 +1,1 @@
+var e=new URL(`ressources-Q1XABHm0.bin`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`atelier-Yk3CPz99.bin`,import.meta.url).href;export{e as default};

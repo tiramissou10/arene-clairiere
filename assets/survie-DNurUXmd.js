@@ -1,0 +1,1 @@
+var e=new URL(`survie-DBgLWPAB.bin`,import.meta.url).href;export{e as default};

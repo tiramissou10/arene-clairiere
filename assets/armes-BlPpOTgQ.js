@@ -1,0 +1,1 @@
+var e=new URL(`armes-CdJmwGdq.bin`,import.meta.url).href;export{e as default};

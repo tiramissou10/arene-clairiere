@@ -1,0 +1,1 @@
+var e=new URL(`fetes-DEJaXdLT.bin`,import.meta.url).href;export{e as default};

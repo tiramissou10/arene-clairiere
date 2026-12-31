@@ -1,0 +1,1 @@
+var e=new URL(`hiver-CgzvatIT.bin`,import.meta.url).href;export{e as default};
