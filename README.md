@@ -3,7 +3,7 @@
 Petit jeu d'arène en 3D, jouable dans le navigateur (ordinateur ou téléphone à l'horizontale), de 2 à 4 joueurs en équipes libres :
 contre des bots, en ligne entre amis avec un code de salon, ou à plusieurs sur le même écran, avec des manettes ou des téléphones qui servent de manette.
 Quatre cartes, choisies à la roulette avant la partie : la clairière, la rivière aux deux bras, le lac gelé et le château.
-Trois modes : les manches, la zone à garder, et les zombies (seul ou jusqu’à 4, tenir le plus de manches possible ; à plusieurs, on relève ses alliés à terre).
+Quatre modes : les manches, la zone à garder, Davids contre Goliath (un joueur tiré au sort devient géant, seul contre tous ; conseillé pour 4 joueurs), et les zombies (seul ou jusqu’à 4, tenir le plus de manches possible ; à plusieurs, on relève ses alliés à terre).
 
 **Jouer** : ouvrir la page GitHub Pages de ce dépôt.
 
